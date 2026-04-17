@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Administración | Logística MATE</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 font-sans p-8">
+
+    <div class="max-w-xl mx-auto bg-white rounded-lg shadow-md p-8 border-t-4 border-[#004B87]">
+        <h2 class="text-2xl font-bold text-[#004B87] mb-6">Gestión de Estados de Envío</h2>
+        
+        <form id="adminForm" class="space-y-4">
+            <div>
+                <label class="block text-gray-700 font-bold mb-2">Código de Seguimiento (Ej: MATE-1234)</label>
+                <input type="text" id="codigo" required class="w-full px-4 py-2 border rounded focus:outline-none focus:ring-2 focus:ring-blue-500 uppercase">
+            </div>
+
+            <div>
+                <label class="block text-gray-700 font-bold mb-2">Estado del Paquete</label>
+                <select id="estado" required class="w-full px-4 py-2 border rounded focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    <option value="En depósito">En depósito</option>
+                    <option value="En viaje">En viaje</option>
+                    <option value="Entregado">Entregado</option>
+                    <option value="No entregado">No entregado</option>
+                </select>
+            </div>
+
+            <div>
+                <label class="block text-gray-700 font-bold mb-2">Detalles / Notas (Opcional)</label>
+                <textarea id="detalle" class="w-full px-4 py-2 border rounded focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Ej: Mercadería pyme cliente X"></textarea>
+            </div>
+
+            <button type="submit" class="w-full bg-[#C8102E] text-white font-bold py-3 rounded hover:bg-red-800 transition">
+                Actualizar Estado
+            </button>
+        </form>
+
+        <div id="adminMessage" class="mt-4 font-bold text-center hidden"></div>
+    </div>
+
+    <script>
+        document.getElementById('adminForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const codigo = document.getElementById('codigo').value;
+            const estado = document.getElementById('estado').value;
+            const detalle = document.getElementById('detalle').value;
+            const msgDiv = document.getElementById('adminMessage');
+
+            try {
+                const response = await fetch('/api/admin/rastreo', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ codigo, estado, detalle })
+                });
+
+                const data = await response.json();
+                
+                msgDiv.classList.remove('hidden', 'text-red-600', 'text-green-600');
+                if(data.success) {
+                    msgDiv.innerText = data.message;
+                    msgDiv.classList.add('text-green-600');
+                    document.getElementById('adminForm').reset();
+                } else {
+                    msgDiv.innerText = data.message;
+                    msgDiv.classList.add('text-red-600');
+                }
+            } catch (err) {
+                msgDiv.innerText = "Error conectando al servidor.";
+                msgDiv.classList.remove('hidden');
+                msgDiv.classList.add('text-red-600');
+            }
+        });
+    </script>
+</body>
+</html>
