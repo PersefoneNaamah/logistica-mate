@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Logística MATE | A Todo el País</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .bg-mate-blue { background-color: #004B87; }
+        .text-mate-blue { color: #004B87; }
+        .bg-mate-red { background-color: #C8102E; }
+        .hover-bg-mate-red:hover { background-color: #a00d25; }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans">
+
+    <header class="bg-mate-blue text-white shadow-md">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <h1 class="text-3xl font-extrabold italic tracking-wider">LOGÍSTICA MATE</h1>
+            <nav class="hidden md:flex space-x-6">
+                <a href="#servicios" class="hover:text-gray-300">Servicios</a>
+                <a href="#rastreo" class="hover:text-gray-300">Rastrear Envío</a>
+                <a href="#contacto" class="hover:text-gray-300">Contacto</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="bg-white py-20 text-center border-b-4 border-[#C8102E]">
+        <div class="container mx-auto px-6">
+            <h2 class="text-4xl md:text-5xl font-bold text-mate-blue mb-4">Llevamos tu carga a donde necesites</h2>
+            <p class="text-xl text-gray-600 mb-8">De Mar del Plata a todo el país. Especialistas en pymes, mudanzas y paquetería.</p>
+            <div class="flex justify-center space-x-4">
+                <a href="https://wa.me/5492233042558?text=Hola,%20quisiera%20solicitar%20un%20presupuesto." target="_blank" class="bg-mate-blue text-white px-8 py-3 rounded-full font-bold shadow-lg hover:bg-blue-800 transition">Cotizar por WhatsApp</a>
+                <a href="tel:2233042558" class="bg-mate-red text-white px-8 py-3 rounded-full font-bold shadow-lg hover-bg-mate-red transition">Llamar Ahora</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="rastreo" class="py-16 bg-gray-100">
+        <div class="container mx-auto px-6 max-w-2xl">
+            <div class="bg-white rounded-lg shadow-xl p-8 text-center border-t-4 border-mate-blue">
+                <h3 class="text-2xl font-bold text-mate-blue mb-2">Sigue tu Envío</h3>
+                <p class="text-gray-500 mb-6">Ingresa tu código de seguimiento provisto por Logística Mate.</p>
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <input type="text" id="trackingCode" placeholder="Ej: MATE-1234" class="w-full px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-mate-blue uppercase">
+                    <button onclick="rastrearPaquete()" class="bg-mate-blue text-white px-6 py-3 rounded-lg font-bold hover:bg-blue-800 transition whitespace-nowrap">Rastrear</button>
+                </div>
+                
+                <div id="trackingResult" class="mt-6 hidden text-left p-4 rounded-lg bg-gray-50 border border-gray-200">
+                    <p class="text-sm text-gray-500 uppercase tracking-wide">Estado Actual:</p>
+                    <p id="statusDisplay" class="text-2xl font-bold text-mate-blue"></p>
+                    <p id="detailDisplay" class="text-gray-700 mt-2"></p>
+                    <p id="dateDisplay" class="text-xs text-gray-400 mt-4"></p>
+                </div>
+                <p id="errorMessage" class="mt-4 text-red-600 font-semibold hidden"></p>
+            </div>
+        </div>
+    </section>
+
+    <section id="servicios" class="py-16">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl font-bold text-center text-mate-blue mb-12">Nuestros Servicios</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="bg-white p-6 rounded-lg shadow-md border-b-4 border-mate-blue text-center">
+                    <div class="text-4xl mb-4">🏠</div>
+                    <h3 class="text-xl font-bold text-mate-blue mb-2">Mudanzas</h3>
+                    <p class="text-gray-600">Servicio integral de mudanzas para hogares y oficinas con el mayor cuidado.</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md border-b-4 border-mate-red text-center">
+                    <div class="text-4xl mb-4">🚚</div>
+                    <h3 class="text-xl font-bold text-mate-blue mb-2">Traslados Pymes</h3>
+                    <p class="text-gray-600">Logística dedicada a empresas. Guardamos y distribuimos tu producción a puntos estratégicos.</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md border-b-4 border-mate-blue text-center">
+                    <div class="text-4xl mb-4">📦</div>
+                    <h3 class="text-xl font-bold text-mate-blue mb-2">Paquetería</h3>
+                    <p class="text-gray-600">Llevamos tus encomiendas y paquetería a distintos puntos de entrega a todo el país.</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md border-b-4 border-mate-red text-center">
+                    <div class="text-4xl mb-4">🔒</div>
+                    <h3 class="text-xl font-bold text-mate-blue mb-2">Guarda y Almacén</h3>
+                    <p class="text-gray-600">Depósito seguro. Guarda tus muebles o mercadería empresarial con nosotros.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contacto" class="bg-mate-blue text-white py-16 text-center">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl font-bold mb-6">¿Listo para mover tu carga? Solicita tu presupuesto</h2>
+            <div class="flex flex-col md:flex-row justify-center items-center gap-6">
+                <a href="mailto:Logisticaymudananzasmate@gmail.com?subject=Solicitud de Presupuesto" class="flex items-center gap-2 bg-white text-mate-blue px-6 py-3 rounded-lg font-bold hover:bg-gray-100 transition">
+                    ✉️ Logisticaymudananzasmate@gmail.com
+                </a>
+                <a href="https://wa.me/5492233042558" target="_blank" class="flex items-center gap-2 bg-green-500 text-white px-6 py-3 rounded-lg font-bold hover:bg-green-600 transition">
+                    📱 WhatsApp: 223 3042558
+                </a>
+                <a href="tel:2233042558" class="flex items-center gap-2 bg-mate-red text-white px-6 py-3 rounded-lg font-bold hover-bg-mate-red transition">
+                    📞 Llamar: 223 3042558
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-gray-900 text-gray-400 py-6 text-center">
+        <p>&copy; 2026 Logística Mate. Mar del Plata - Argentina.</p>
+    </footer>
+
+    <script>
+        async function rastrearPaquete() {
+            const codigo = document.getElementById('trackingCode').value;
+            const resultDiv = document.getElementById('trackingResult');
+            const errorP = document.getElementById('errorMessage');
+            
+            resultDiv.classList.add('hidden');
+            errorP.classList.add('hidden');
+
+            if(!codigo) {
+                errorP.innerText = "Por favor, ingresa un código.";
+                errorP.classList.remove('hidden');
+                return;
+            }
+
+            try {
+                const response = await fetch(`/api/rastreo/${codigo}`);
+                const data = await response.json();
+
+                if(data.success) {
+                    document.getElementById('statusDisplay').innerText = data.data.estado;
+                    // Cambiar color de texto según estado para UX
+                    const statusEl = document.getElementById('statusDisplay');
+                    statusEl.className = "text-2xl font-bold mb-2 " + 
+                        (data.data.estado === "Entregado" ? "text-green-600" : 
+                        data.data.estado === "No entregado" ? "text-red-600" : "text-blue-600");
+
+                    document.getElementById('detailDisplay').innerText = data.data.detalle;
+                    document.getElementById('dateDisplay').innerText = "Última actualización: " + data.data.fecha;
+                    resultDiv.classList.remove('hidden');
+                } else {
+                    errorP.innerText = data.message;
+                    errorP.classList.remove('hidden');
+                }
+            } catch (error) {
+                errorP.innerText = "Error de conexión con el servidor.";
+                errorP.classList.remove('hidden');
+            }
+        }
+    </script>
+</body>
+</html>
