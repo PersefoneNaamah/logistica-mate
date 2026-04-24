@@ -14,13 +14,14 @@
 </head>
 <body class="bg-gray-50 text-gray-800 font-sans">
 
-    <header class="bg-mate-blue text-white shadow-md">
+    <header class="bg-mate-blue text-white shadow-md sticky top-0 z-50">
         <div class="container mx-auto px-6 py-4 flex justify-between items-center">
             <h1 class="text-3xl font-extrabold italic tracking-wider">LOGÍSTICA MATE</h1>
             <nav class="hidden md:flex space-x-6">
-                <a href="#servicios" class="hover:text-gray-300">Servicios</a>
-                <a href="#rastreo" class="hover:text-gray-300">Rastrear Envío</a>
-                <a href="#contacto" class="hover:text-gray-300">Contacto</a>
+                <a href="#sobre-nosotros" class="hover:text-gray-300 transition">Sobre Nosotros</a>
+                <a href="#servicios" class="hover:text-gray-300 transition">Servicios</a>
+                <a href="#rastreo" class="hover:text-gray-300 transition">Rastrear Envío</a>
+                <a href="#contacto" class="hover:text-gray-300 transition">Contacto</a>
             </nav>
         </div>
     </header>
@@ -36,9 +37,106 @@
         </div>
     </section>
 
-    <section id="rastreo" class="py-16 bg-gray-100">
+    <section id="sobre-nosotros" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-mate-blue mb-4">Sobre Logística Mate</h2>
+                <p class="text-lg text-gray-600 max-w-4xl mx-auto mb-6">
+                    Somos una empresa de Mar del Plata dedicada a brindar soluciones de logística, transporte, mudanzas, almacenamiento, guarda, paquetería y distribución para particulares, comercios, emprendimientos y pymes.
+                </p>
+                <p class="text-lg text-gray-600 max-w-4xl mx-auto">
+                    Nacimos con una idea clara: ofrecer un servicio serio, cercano y funcional, capaz de acompañar tanto las necesidades cotidianas de una familia como los procesos operativos de una empresa. Trabajamos con responsabilidad, organización y compromiso, entendiendo que cada traslado, cada carga y cada entrega forman parte de algo importante para quien nos elige.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
+                <div class="bg-white p-8 rounded-lg shadow-md border-t-4 border-mate-blue">
+                    <h3 class="text-2xl font-bold text-mate-blue mb-3 text-center">Nuestra Misión</h3>
+                    <p class="text-gray-600 text-sm">
+                        Brindar servicios de logística, transporte, mudanzas, almacenamiento y distribución con responsabilidad, eficiencia y cercanía, cuidando los bienes de cada cliente y ofreciendo soluciones adaptadas a sus necesidades. Acompañamos en cada etapa del servicio, desde la planificación hasta la entrega final.
+                    </p>
+                </div>
+                <div class="bg-white p-8 rounded-lg shadow-md border-t-4 border-mate-red">
+                    <h3 class="text-2xl font-bold text-mate-blue mb-3 text-center">Nuestra Visión</h3>
+                    <p class="text-gray-600 text-sm">
+                        Consolidarnos como una empresa logística de referencia en Mar del Plata y ampliar nuestro alcance hacia distintos puntos del país, manteniendo siempre un servicio confiable, organizado y humano. Aspiramos a crecer junto a nuestros clientes incorporando mejores procesos.
+                    </p>
+                </div>
+                <div class="bg-white p-8 rounded-lg shadow-md border-t-4 border-mate-blue">
+                    <h3 class="text-2xl font-bold text-mate-blue mb-3 text-center">Nuestro Objetivo</h3>
+                    <p class="text-gray-600 text-sm">
+                        Ofrecer soluciones logísticas integrales que simplifiquen la vida de las personas y fortalezcan el trabajo de comercios, pymes y emprendimientos. Trabajamos para construir una empresa sólida, con procesos claros, comunicación directa y compromiso permanente con la calidad.
+                    </p>
+                </div>
+            </div>
+
+            <div class="mb-16">
+                <h3 class="text-3xl font-bold text-center text-mate-blue mb-8">Nuestros Valores</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="bg-white p-6 rounded shadow border-l-4 border-mate-blue">
+                        <h4 class="font-bold text-lg mb-2 text-mate-blue">Responsabilidad</h4>
+                        <p class="text-gray-600 text-sm">Cuidamos los tiempos, la carga, la comunicación y el cumplimiento de lo acordado.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded shadow border-l-4 border-mate-red">
+                        <h4 class="font-bold text-lg mb-2 text-mate-blue">Confianza</h4>
+                        <p class="text-gray-600 text-sm">Sabemos que nos entregan bienes importantes. Trabajamos con respeto en cada detalle.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded shadow border-l-4 border-mate-blue">
+                        <h4 class="font-bold text-lg mb-2 text-mate-blue">Organización</h4>
+                        <p class="text-gray-600 text-sm">Planificamos cada traslado o mudanza para brindar una experiencia eficiente.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded shadow border-l-4 border-mate-red">
+                        <h4 class="font-bold text-lg mb-2 text-mate-blue">Cercanía</h4>
+                        <p class="text-gray-600 text-sm">Somos locales y creemos en el trato directo. Escuchamos y buscamos la mejor solución.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded shadow border-l-4 border-mate-blue">
+                        <h4 class="font-bold text-lg mb-2 text-mate-blue">Compromiso</h4>
+                        <p class="text-gray-600 text-sm">Respondemos con seriedad para construir relaciones duraderas con clientes y empresas.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded shadow border-l-4 border-mate-red">
+                        <h4 class="font-bold text-lg mb-2 text-mate-blue">Sostenibilidad</h4>
+                        <p class="text-gray-600 text-sm">Promovemos el uso responsable de recursos y una logística cada vez más consciente.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 bg-white p-8 rounded-lg shadow-md border-t-4 border-gray-200">
+                
+                <div>
+                    <h3 class="text-xl font-bold text-mate-blue mb-3">Nuestra propuesta a la comunidad</h3>
+                    <p class="text-gray-600 text-sm mb-4">Acercamos a Mar del Plata y la región un servicio logístico accesible y confiable. Buscamos acompañar a familias, comercios y pequeñas empresas que necesitan resolver traslados, mudanzas o almacenamiento sin complicaciones, con una atención clara desde el primer contacto. Entendemos que la logística es ayudar a entregar mejor, mudarse con tranquilidad y crecer sin límites de espacio.</p>
+
+                    <h3 class="text-xl font-bold text-mate-blue mb-3 mt-6">A quiénes acompañamos</h3>
+                    <p class="text-gray-600 text-sm mb-4">A particulares, familias, profesionales independientes y empresas. Acompañamos especialmente a pymes que buscan ordenar su logística, contar con espacio de almacenamiento o distribuir productos sin tener que desarrollar una estructura propia desde cero.</p>
+
+                    <h3 class="text-xl font-bold text-mate-blue mb-3 mt-6">Nuestra forma de trabajar</h3>
+                    <p class="text-gray-600 text-sm mb-4">Todo comienza escuchando al cliente. Evaluamos tipo de carga, origen, destino y tiempos requeridos. Brindamos presupuestos claros y seguimiento durante el proceso, basando nuestro trabajo en la planificación y el cuidado de los bienes.</p>
+                </div>
+
+                <div>
+                    <h3 class="text-xl font-bold text-mate-blue mb-3">Compromiso con la calidad</h3>
+                    <p class="text-gray-600 text-sm mb-4">La calidad no es solo llegar a destino; es cuidar la carga y mantener una comunicación clara. Mejoramos continuamente nuestra organización interna y procesos operativos para quienes confían en nosotros.</p>
+
+                    <h3 class="text-xl font-bold text-mate-blue mb-3 mt-6">Compromiso con Mar del Plata</h3>
+                    <p class="text-gray-600 text-sm mb-4">Somos parte de la comunidad. Nuestro crecimiento está vinculado al de nuestros clientes: cada comercio que entrega mejor y cada familia que se muda tranquila forman parte del sentido de nuestro trabajo.</p>
+
+                    <h3 class="text-xl font-bold text-mate-blue mb-3 mt-6">Logística con mirada sustentable</h3>
+                    <p class="text-gray-600 text-sm mb-4">Asumimos un compromiso consciente: optimizamos recorridos, reducimos descartes y promovemos la reutilización de materiales de embalaje. Aportamos a la economía circular extendiendo la vida útil de los bienes mediante el traslado y la redistribución.</p>
+                </div>
+
+            </div>
+            
+            <div class="text-center mt-12 bg-gray-100 p-8 rounded-lg">
+                <h3 class="text-2xl font-bold text-mate-blue mb-4">Por qué elegirnos</h3>
+                <p class="text-gray-700 max-w-3xl mx-auto">Elegir Logística Mate es contar con una empresa local, cercana y comprometida. Nos diferenciamos por nuestra atención directa, capacidad de adaptación y voluntad de acompañar. Nuestro compromiso es brindar un servicio serio, confiable y orientado a resolver.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="rastreo" class="py-16 bg-white border-t border-gray-200">
         <div class="container mx-auto px-6 max-w-2xl">
-            <div class="bg-white rounded-lg shadow-xl p-8 text-center border-t-4 border-mate-blue">
+            <div class="bg-gray-50 rounded-lg shadow-xl p-8 text-center border-t-4 border-mate-blue">
                 <h3 class="text-2xl font-bold text-mate-blue mb-2">Sigue tu Envío</h3>
                 <p class="text-gray-500 mb-6">Ingresa tu código de seguimiento provisto por Logística Mate.</p>
                 <div class="flex flex-col sm:flex-row gap-4">
@@ -46,7 +144,7 @@
                     <button onclick="rastrearPaquete()" class="bg-mate-blue text-white px-6 py-3 rounded-lg font-bold hover:bg-blue-800 transition whitespace-nowrap">Rastrear</button>
                 </div>
                 
-                <div id="trackingResult" class="mt-6 hidden text-left p-4 rounded-lg bg-gray-50 border border-gray-200">
+                <div id="trackingResult" class="mt-6 hidden text-left p-4 rounded-lg bg-white border border-gray-200 shadow-inner">
                     <p class="text-sm text-gray-500 uppercase tracking-wide">Estado Actual:</p>
                     <p id="statusDisplay" class="text-2xl font-bold text-mate-blue"></p>
                     <p id="detailDisplay" class="text-gray-700 mt-2"></p>
@@ -57,7 +155,7 @@
         </div>
     </section>
 
-    <section id="servicios" class="py-16">
+    <section id="servicios" class="py-16 bg-gray-50">
         <div class="container mx-auto px-6">
             <h2 class="text-3xl font-bold text-center text-mate-blue mb-12">Nuestros Servicios</h2>
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
@@ -69,7 +167,7 @@
                 <div class="bg-white p-6 rounded-lg shadow-md border-b-4 border-mate-red text-center">
                     <div class="text-4xl mb-4">🚚</div>
                     <h3 class="text-xl font-bold text-mate-blue mb-2">Traslados Pymes</h3>
-                    <p class="text-gray-600">Logística dedicada a empresas. Guardamos y distribuimos tu producción a puntos estratégicos.</p>
+                    <p class="text-gray-600">Logística dedicada a empresas. Guardamos y distribimos tu producción a puntos estratégicos.</p>
                 </div>
                 <div class="bg-white p-6 rounded-lg shadow-md border-b-4 border-mate-blue text-center">
                     <div class="text-4xl mb-4">📦</div>
@@ -89,13 +187,13 @@
         <div class="container mx-auto px-6">
             <h2 class="text-3xl font-bold mb-6">¿Listo para mover tu carga? Solicita tu presupuesto</h2>
             <div class="flex flex-col md:flex-row justify-center items-center gap-6">
-                <a href="mailto:Logisticaymudananzasmate@gmail.com?subject=Solicitud de Presupuesto" class="flex items-center gap-2 bg-white text-mate-blue px-6 py-3 rounded-lg font-bold hover:bg-gray-100 transition">
-                    ✉️ Logisticaymudananzasmate@gmail.com
+                <a href="mailto:LOGISTICAYMUDANZASMATE@GMAIL.COM?subject=Solicitud de Presupuesto" class="flex items-center gap-2 bg-white text-mate-blue px-6 py-3 rounded-lg font-bold hover:bg-gray-100 transition shadow-lg">
+                    ✉️ LOGISTICAYMUDANZASMATE@GMAIL.COM
                 </a>
-                <a href="https://wa.me/5492233042558" target="_blank" class="flex items-center gap-2 bg-green-500 text-white px-6 py-3 rounded-lg font-bold hover:bg-green-600 transition">
+                <a href="https://wa.me/5492233042558" target="_blank" class="flex items-center gap-2 bg-green-500 text-white px-6 py-3 rounded-lg font-bold hover:bg-green-600 transition shadow-lg">
                     📱 WhatsApp: 223 3042558
                 </a>
-                <a href="tel:2233042558" class="flex items-center gap-2 bg-mate-red text-white px-6 py-3 rounded-lg font-bold hover-bg-mate-red transition">
+                <a href="tel:2233042558" class="flex items-center gap-2 bg-mate-red text-white px-6 py-3 rounded-lg font-bold hover-bg-mate-red transition shadow-lg">
                     📞 Llamar: 223 3042558
                 </a>
             </div>
@@ -127,7 +225,6 @@
 
                 if(data.success) {
                     document.getElementById('statusDisplay').innerText = data.data.estado;
-                    // Cambiar color de texto según estado para UX
                     const statusEl = document.getElementById('statusDisplay');
                     statusEl.className = "text-2xl font-bold mb-2 " + 
                         (data.data.estado === "Entregado" ? "text-green-600" : 
